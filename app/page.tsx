@@ -60,21 +60,6 @@ export default function Home() {
     }
   };
 
-  const fetchRandom = async () => {
-    try {
-      setLoading(true);
-      const randomDays = Math.floor(Math.random() * 365);
-      const randomDate = new Date();
-      randomDate.setDate(randomDate.getDate() - randomDays);
-      const dateStr = randomDate.toISOString().split('T')[0];
-      const data = await getAPOD(dateStr);
-      setApods([data]);
-    } catch (error) {
-      console.error("Error:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleFavorite = (apod: any) => {
     if (isFavorite(apod.date)) {
@@ -223,12 +208,6 @@ export default function Home() {
                               Ver HD
                             </a>
                           )}
-                          <button
-                            onClick={fetchRandom}
-                            className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold rounded-lg transition"
-                          >
-                            Aleatorio
-                          </button>
                         </div>
                       </div>
                     </div>
@@ -309,7 +288,7 @@ export default function Home() {
             {/* Exploración rápida */}
             <div className="bg-gradient-to-r from-slate-800/50 to-slate-700/50 border border-slate-700 rounded-lg p-6 backdrop-blur">
               <h3 className="text-white font-semibold mb-4">Exploración Rápida</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                 <Link
                   href="/gallery"
                   className="px-4 py-3 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-600/50 rounded-lg transition text-center text-sm font-semibold"
@@ -328,12 +307,6 @@ export default function Home() {
                 >
                   👤 Mi Perfil
                 </Link>
-                <button
-                  onClick={fetchRandom}
-                  className="px-4 py-3 bg-green-600/20 hover:bg-green-600/30 text-green-300 border border-green-600/50 rounded-lg transition text-center text-sm font-semibold"
-                >
-                  🎲 Imagen Aleatoria
-                </button>
               </div>
             </div>
           </>
