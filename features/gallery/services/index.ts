@@ -1,0 +1,1 @@
+export { galleryService } from './galleryService';
