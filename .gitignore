@@ -1,6 +1,9 @@
-node_modules
-dist
+node_modules/
+.next/
+.env.local
+.env
+*.log
 .DS_Store
-server/public
-vite.config.ts.*
-*.tar.gz
+dist/
+out/
+build/
