@@ -1,56 +1,67 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { User } from "@/types/auth";
 
-interface AuthStore {
-  user: User | null;
-  isAuthenticated: boolean;
-  login: (email: string, password: string) => void;
-  register: (email: string, password: string, name: string) => void;
-  logout: () => void;
-  setUser: (user: User) => void;
+interface User {
+  id: string;
+  username: string;
+  email: string;
+  role: "admin" | "user";
 }
 
-export const useAuthStore = create<AuthStore>()(
+interface AuthState {
+  user: User | null;
+  isLoading: boolean;
+  login: (username: string, password: string) => Promise<void>;
+  register: (username: string, email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
+  checkAuth: () => Promise<void>;
+}
+
+export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       user: null,
-      isAuthenticated: false,
-      
-      login: (email: string, password: string) => {
-        if (email && password) {
+      isLoading: false,
+
+      login: async (username: string, password: string) => {
+        set({ isLoading: true });
+        // Visual auth - no backend needed
+        if (username && password) {
           const user: User = {
             id: Math.random().toString(36).substr(2, 9),
-            email,
-            name: email.split("@")[0],
-            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+            username,
+            email: `${username}@nasa.gov`,
+            role: username === "admin" ? "admin" : "user",
           };
-          set({ user, isAuthenticated: true });
+          set({ user, isLoading: false });
         }
       },
 
-      register: (email: string, password: string, name: string) => {
-        if (email && password && name) {
+      register: async (username: string, email: string, password: string) => {
+        set({ isLoading: true });
+        // Visual auth - no backend needed
+        if (username && email && password) {
           const user: User = {
             id: Math.random().toString(36).substr(2, 9),
+            username,
             email,
-            name,
-            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`,
+            role: "user",
           };
-          set({ user, isAuthenticated: true });
+          set({ user, isLoading: false });
         }
       },
 
-      logout: () => {
-        set({ user: null, isAuthenticated: false });
+      logout: async () => {
+        set({ user: null });
       },
 
-      setUser: (user: User) => {
-        set({ user, isAuthenticated: true });
+      checkAuth: async () => {
+        // Check if user exists in localStorage (persistence)
       },
     }),
     {
-      name: "auth-storage",
+      name: "cosmic-auth",
+      partialize: (state) => ({ user: state.user }),
     }
   )
 );

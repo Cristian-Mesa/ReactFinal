@@ -1,13 +1,20 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Favorite } from "@/types/nasa";
+
+export interface FavoriteItem {
+  id: string;
+  title: string;
+  url: string;
+  date: string;
+  type: 'apod' | 'mars' | 'gallery';
+  description?: string;
+}
 
 interface FavoritesStore {
-  favorites: Favorite[];
-  addFavorite: (favorite: Favorite) => void;
-  removeFavorite: (date: string) => void;
-  isFavorite: (date: string) => boolean;
-  getFavorites: () => Favorite[];
+  favorites: FavoriteItem[];
+  addFavorite: (favorite: FavoriteItem) => void;
+  removeFavorite: (id: string) => void;
+  isFavorite: (id: string) => boolean;
 }
 
 export const useFavoritesStore = create<FavoritesStore>()(
@@ -15,28 +22,24 @@ export const useFavoritesStore = create<FavoritesStore>()(
     (set, get) => ({
       favorites: [],
 
-      addFavorite: (favorite: Favorite) => {
+      addFavorite: (favorite: FavoriteItem) => {
         set((state) => ({
-          favorites: [...state.favorites.filter(f => f.date !== favorite.date), favorite],
+          favorites: [...state.favorites.filter(f => f.id !== favorite.id), favorite],
         }));
       },
 
-      removeFavorite: (date: string) => {
+      removeFavorite: (id: string) => {
         set((state) => ({
-          favorites: state.favorites.filter((f) => f.date !== date),
+          favorites: state.favorites.filter((f) => f.id !== id),
         }));
       },
 
-      isFavorite: (date: string) => {
-        return get().favorites.some((f) => f.date === date);
-      },
-
-      getFavorites: () => {
-        return get().favorites;
+      isFavorite: (id: string) => {
+        return get().favorites.some((f) => f.id === id);
       },
     }),
     {
-      name: "favorites-storage",
+      name: "cosmic-favorites",
     }
   )
 );
