@@ -7,7 +7,7 @@ import { Zap, Info } from "lucide-react";
 const PLANETS = [
   {
     name: "Mercurio",
-    emoji: "☿️",
+    emoji: "🪨",
     diameter: "4,879 km",
     distance: "57.9M km",
     temperature: "430°C",
@@ -17,7 +17,7 @@ const PLANETS = [
   },
   {
     name: "Venus",
-    emoji: "♀️",
+    emoji: "🟡",
     diameter: "12,104 km",
     distance: "108.2M km",
     temperature: "465°C",
@@ -37,7 +37,7 @@ const PLANETS = [
   },
   {
     name: "Marte",
-    emoji: "♂️",
+    emoji: "🔴",
     diameter: "6,779 km",
     distance: "227.9M km",
     temperature: "-65°C",
@@ -47,7 +47,7 @@ const PLANETS = [
   },
   {
     name: "Júpiter",
-    emoji: "♃",
+    emoji: "🟠",
     diameter: "139,820 km",
     distance: "778.5M km",
     temperature: "-110°C",
@@ -57,7 +57,7 @@ const PLANETS = [
   },
   {
     name: "Saturno",
-    emoji: "♄",
+    emoji: "💫",
     diameter: "116,460 km",
     distance: "1,434M km",
     temperature: "-140°C",
@@ -67,7 +67,7 @@ const PLANETS = [
   },
   {
     name: "Urano",
-    emoji: "♅",
+    emoji: "🔵",
     diameter: "50,724 km",
     distance: "2,871M km",
     temperature: "-195°C",
@@ -77,7 +77,7 @@ const PLANETS = [
   },
   {
     name: "Neptuno",
-    emoji: "♆",
+    emoji: "🌀",
     diameter: "49,244 km",
     distance: "4,495M km",
     temperature: "-200°C",
