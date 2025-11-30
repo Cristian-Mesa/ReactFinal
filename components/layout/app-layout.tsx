@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Rocket, Image as ImageIcon, LogOut, LayoutDashboard, Globe, Star, User, Earth } from "lucide-react";
+import { Rocket, Image as ImageIcon, LogOut, LayoutDashboard, Zap, Star, User, Earth } from "lucide-react";
 import { useAuth } from "@/lib/auth-store";
 import { SpaceBackground } from "@/components/ui/space-background";
 
@@ -13,7 +13,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: "/", icon: LayoutDashboard, label: "Control de Misión" },
     { href: "/gallery", icon: ImageIcon, label: "Galería Espacial" },
-    { href: "/earth", icon: Earth, label: "Planeta Tierra" },
+    { href: "/solar-system", icon: Zap, label: "Sistema Solar" },
     { href: "/profile", icon: User, label: "Mi Perfil" },
     ...(user?.role === "admin" ? [{ href: "/admin", icon: Star, label: "Comando Admin" }] : []),
   ];
