@@ -5,6 +5,9 @@ import { AppLayout } from "@/components/layout/app-layout";
 import { useFavorites } from "@/lib/favorites-store";
 import { searchNasaImages, type NasaImageItem } from "@/lib/nasa";
 import { Heart, Search, Loader, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
 export default function GalleryPage() {
   const [searchQuery, setSearchQuery] = useState("nebula");
@@ -72,19 +75,16 @@ export default function GalleryPage() {
           <form onSubmit={handleSearch} className="flex gap-2 w-full md:w-auto">
             <div className="relative flex-1 md:w-64">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
+              <Input
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Buscar cosmos..."
-                className="pl-9 w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-blue-500 transition"
+                className="pl-9"
               />
             </div>
-            <button
-              type="submit"
-              className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition"
-            >
+            <Button type="submit" variant="default">
               BUSCAR
-            </button>
+            </Button>
           </form>
         </div>
 
@@ -103,12 +103,12 @@ export default function GalleryPage() {
               if (!imageLink) return null;
 
               return (
-                <div
+                <Card
                   key={item.data[0].nasa_id + index}
-                  className="group relative cursor-pointer"
+                  className="group relative cursor-pointer overflow-hidden hover:border-blue-600/50 transition"
                   onClick={() => setSelectedImage(item)}
                 >
-                  <div className="relative h-64 rounded-xl overflow-hidden bg-slate-900 border border-slate-700 group-hover:border-blue-600/50 transition">
+                  <div className="relative h-64 rounded-t-lg overflow-hidden bg-slate-900">
                     <img
                       src={imageLink}
                       alt={title}

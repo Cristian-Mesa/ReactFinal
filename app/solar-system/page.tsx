@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { AppLayout } from "@/components/layout/app-layout";
 import { Zap, Info } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const PLANETS = [
   {
@@ -104,26 +106,23 @@ export default function SolarSystemPage() {
         {/* Planet Selector */}
         <div className="flex flex-wrap gap-2">
           {PLANETS.map((planet) => (
-            <button
+            <Button
               key={planet.name}
               onClick={() => setSelectedPlanet(planet)}
-              className={`px-4 py-2 rounded-lg transition-all font-semibold ${
-                selectedPlanet.name === planet.name
-                  ? "bg-blue-600 text-white border border-blue-600"
-                  : "bg-slate-700 text-slate-300 hover:bg-slate-600 border border-slate-600"
-              }`}
+              variant={selectedPlanet.name === planet.name ? "default" : "secondary"}
+              className="font-semibold"
             >
               <span className="mr-2">{planet.emoji}</span>
               {planet.name}
-            </button>
+            </Button>
           ))}
         </div>
 
         {/* Planet Details */}
         <div className="grid md:grid-cols-2 gap-8">
           {/* Visualization */}
-          <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-8 backdrop-blur flex items-center justify-center min-h-96">
-            <div className="text-center">
+          <Card className="flex items-center justify-center min-h-96">
+            <CardContent className="text-center">
               <div
                 className="text-[120px] mx-auto mb-6 inline-block"
                 style={{
@@ -138,8 +137,8 @@ export default function SolarSystemPage() {
               <p className="text-slate-400 text-sm mt-2">
                 Sistema Solar
               </p>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
 
           {/* Information */}
           <div className="space-y-6">
@@ -150,53 +149,58 @@ export default function SolarSystemPage() {
                 { label: "Distancia al Sol", value: selectedPlanet.distance },
                 { label: "Temperatura", value: selectedPlanet.temperature },
               ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-slate-800/50 border border-slate-700 rounded-lg p-4 backdrop-blur text-center"
-                >
-                  <p className="text-xs text-slate-400 font-semibold mb-1">
-                    {stat.label}
-                  </p>
-                  <p className="text-lg font-bold text-blue-400">
-                    {stat.value}
-                  </p>
-                </div>
+                <Card key={stat.label} className="text-center">
+                  <CardContent className="p-4">
+                    <p className="text-xs text-slate-400 font-semibold mb-1">
+                      {stat.label}
+                    </p>
+                    <p className="text-lg font-bold text-blue-400">
+                      {stat.value}
+                    </p>
+                  </CardContent>
+                </Card>
               ))}
             </div>
 
             {/* Description */}
-            <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-4 backdrop-blur">
-              <p className="text-slate-300 text-sm leading-relaxed">
-                {selectedPlanet.description}
-              </p>
-            </div>
+            <Card>
+              <CardContent className="pt-6">
+                <p className="text-slate-300 text-sm leading-relaxed">
+                  {selectedPlanet.description}
+                </p>
+              </CardContent>
+            </Card>
 
             {/* Features */}
-            <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-4 backdrop-blur">
-              <h3 className="text-white font-semibold mb-3 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-blue-400" />
-                Características
-              </h3>
-              <ul className="space-y-2">
-                {selectedPlanet.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="text-slate-300 text-sm flex items-center gap-2"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg flex items-center gap-2">
+                  <Zap className="w-4 h-4 text-blue-400" />
+                  Características
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2">
+                  {selectedPlanet.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="text-slate-300 text-sm flex items-center gap-2"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
           </div>
         </div>
 
         {/* Fun Facts */}
-        <div className="bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-600/50 rounded-lg p-6">
-          <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
-            <div>
+        <Card className="bg-gradient-to-r from-blue-600/20 to-cyan-600/20 border border-blue-600/50">
+          <CardContent className="p-6">
+            <div className="flex items-start gap-3">
+              <Info className="w-5 h-5 text-blue-400 flex-shrink-0 mt-1" />
               <h3 className="text-white font-semibold mb-2">¿Sabías que?</h3>
               <p className="text-slate-300 text-sm">
                 {selectedPlanet.name === "Tierra"
@@ -210,8 +214,9 @@ export default function SolarSystemPage() {
                   : "Cada planeta tiene características únicas que lo hacen especial en nuestro sistema solar."}
               </p>
             </div>
-          </div>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </AppLayout>
   );
