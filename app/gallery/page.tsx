@@ -144,7 +144,7 @@ export default function GalleryPage() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </Card>
               );
             })}
           </div>
