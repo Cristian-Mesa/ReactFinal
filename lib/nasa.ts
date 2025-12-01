@@ -1,4 +1,4 @@
-export interface ApodData {
+.export interface ApodData {
   date: string;
   explanation: string;
   hdurl?: string;
