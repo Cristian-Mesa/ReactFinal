@@ -12,7 +12,7 @@ export default function FavoritesPage() {
   const { favorites } = useFavorites();
 
   useEffect(() => {
-    if (!isAuthenticated) router.push("/auth/login");
+    if (!isAuthenticated) router.push("/login");
   }, [isAuthenticated, router]);
 
   if (!isAuthenticated) return null;

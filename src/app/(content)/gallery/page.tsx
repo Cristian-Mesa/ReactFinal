@@ -145,12 +145,6 @@ export default function GalleryPage() {
                       <p className="text-xs text-slate-500">Centro</p>
                       <p className="text-sm text-white">{selected.data[0].center}</p>
                     </div>
-                    {selected.data[0].date_created && (
-                      <div>
-                        <p className="text-xs text-slate-500">Fecha</p>
-                        <p className="text-sm text-white">{new Date(selected.data[0].date_created).toLocaleDateString()}</p>
-                      </div>
-                    )}
                   </div>
 
                   <button

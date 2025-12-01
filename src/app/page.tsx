@@ -87,10 +87,10 @@ export default function Home() {
             Discover the Universe with NASA's Astronomy Picture of the Day
           </p>
           <div className="flex gap-4 justify-center pt-4">
-            <Link href="/auth/login" className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
+            <Link href="/login" className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition">
               Login
             </Link>
-            <Link href="/auth/register" className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition">
+            <Link href="/register" className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg transition">
               Register
             </Link>
           </div>
@@ -226,7 +226,7 @@ export default function Home() {
 
         <div className="bg-gradient-to-r from-slate-800/50 to-slate-700/50 border border-slate-700 rounded-lg p-6 backdrop-blur">
           <h3 className="text-white font-semibold mb-4">Exploración Rápida</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <Link href="/gallery" className="px-4 py-3 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-600/50 rounded-lg transition text-center text-sm font-semibold">
               Galería
             </Link>
@@ -235,6 +235,9 @@ export default function Home() {
             </Link>
             <Link href="/profile" className="px-4 py-3 bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-600/50 rounded-lg transition text-center text-sm font-semibold">
               Perfil
+            </Link>
+            <Link href="/favorites" className="px-4 py-3 bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-600/50 rounded-lg transition text-center text-sm font-semibold">
+              Favoritos
             </Link>
           </div>
         </div>

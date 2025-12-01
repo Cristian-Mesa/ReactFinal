@@ -13,7 +13,7 @@ export default function ProfilePage() {
   const { favorites } = useFavorites();
 
   useEffect(() => {
-    if (!user) router.push("/auth/login");
+    if (!user) router.push("/login");
   }, [user, router]);
 
   if (!user) return null;
@@ -62,7 +62,7 @@ export default function ProfilePage() {
               </div>
 
               <button
-                onClick={() => { logout(); router.push("/auth/login"); }}
+                onClick={() => { logout(); router.push("/login"); }}
                 className="w-full mt-6 px-4 py-3 bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/50 rounded-lg transition-colors flex items-center justify-center gap-2"
               >
                 <LogOut className="w-5 h-5" />
