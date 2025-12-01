@@ -1,52 +1,83 @@
 "use client";
 
-import { useAuthStore } from "@/stores/auth-store";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Menu, LogOut } from "lucide-react";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { Rocket, Image as ImageIcon, LogOut, LayoutDashboard, Zap, Star, User } from "lucide-react";
+import { useAuthStore } from "@/stores/auth-store";
+import { SpaceBackground } from "@/components/ui/space-background";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuthStore();
-  const router = useRouter();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname();
+  const { logout, user } = useAuthStore();
 
-  const handleLogout = () => {
-    logout();
-    router.push("/login");
-  };
+  const navItems = [
+    { href: "/", icon: LayoutDashboard, label: "Control de Misión" },
+    { href: "/gallery", icon: ImageIcon, label: "Galería Espacial" },
+    { href: "/solar-system", icon: Zap, label: "Sistema Solar" },
+    { href: "/profile", icon: User, label: "Mi Perfil" },
+  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      <nav className="bg-slate-800/50 border-b border-slate-700 backdrop-blur sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold text-white">
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">COSMIC</span>
-            <span className="text-blue-400">VOYAGER</span>
-          </Link>
-          
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex gap-4">
-              <Link href="/gallery" className="text-slate-300 hover:text-white transition">Gallery</Link>
-              <Link href="/solar-system" className="text-slate-300 hover:text-white transition">Sistema Solar</Link>
-              <Link href="/profile" className="text-slate-300 hover:text-white transition">Perfil</Link>
-            </div>
-            
-            {user && (
-              <button
-                onClick={handleLogout}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/50 transition"
-              >
-                <LogOut className="w-4 h-4" />
-                <span className="hidden sm:inline text-sm">Logout</span>
-              </button>
-            )}
+    <div className="min-h-screen flex text-foreground font-sans">
+      <SpaceBackground />
+      
+      <aside className="w-64 hidden md:flex flex-col bg-slate-900/50 border-r border-slate-700 h-screen sticky top-0 z-50 backdrop-blur">
+        <div className="p-6 flex items-center gap-3">
+          <div className="bg-blue-600/20 p-2 rounded-lg border border-blue-600/50">
+            <Rocket className="text-blue-400 w-6 h-6" />
           </div>
+          <h1 className="font-bold text-xl tracking-wider text-white">
+            COSMIC<span className="text-blue-400">SYSTEM</span>
+          </h1>
         </div>
-      </nav>
 
-      <main className="max-w-7xl mx-auto px-4 py-12">
-        {children}
+        <div className="border-t border-slate-700" />
+
+        <nav className="flex-1 p-4 space-y-2">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link key={item.href} href={item.href}>
+                <div className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 group cursor-pointer ${
+                  isActive 
+                    ? "bg-blue-600/20 border border-blue-600/50 text-blue-400" 
+                    : "hover:bg-white/5 hover:text-white text-slate-400"
+                }`}>
+                  <item.icon className={`w-5 h-5 ${isActive ? "animate-pulse" : "group-hover:text-blue-400"}`} />
+                  <span className="font-medium tracking-wide">{item.label}</span>
+                  {isActive && <Star className="w-3 h-3 ml-auto fill-blue-400 text-blue-400" />}
+                </div>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-slate-700 bg-slate-800/50">
+          <div className="flex items-center gap-3 mb-4 px-2">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-400 to-cyan-400 flex items-center justify-center font-bold text-xs border border-white/20">
+              {user?.username.substring(0, 2).toUpperCase()}
+            </div>
+            <div className="flex-1 overflow-hidden">
+              <p className="text-sm font-bold text-white truncate">{user?.username}</p>
+              <p className="text-xs text-slate-400">
+                {user?.role === "admin" ? "Almirante" : "Cadete"}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={() => logout()}
+            className="w-full px-4 py-2 bg-red-600/20 hover:bg-red-600/30 text-red-400 border border-red-600/50 rounded-lg transition-colors flex items-center justify-center gap-2"
+          >
+            <LogOut className="w-4 h-4" />
+            Abortar Misión
+          </button>
+        </div>
+      </aside>
+
+      <main className="flex-1 overflow-y-auto relative">
+        <div className="max-w-7xl mx-auto p-6 md:p-10 pb-20">
+          {children}
+        </div>
       </main>
     </div>
   );

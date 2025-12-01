@@ -1,0 +1,2 @@
+# Esta carpeta contiene los stores Zustand para estado global
+# Los stores principales están en /lib, aquí van stores adicionales

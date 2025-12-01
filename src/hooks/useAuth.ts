@@ -1,18 +1,14 @@
-import { useAuth as useAuthStore } from '@/lib/auth-store';
+import { useAuthStore } from '@/stores/auth-store';
 
-/**
- * Custom Hook para autenticación
- * Encapsula la lógica de autenticación del store
- */
 export const useAuth = () => {
-  const { user, login, logout, register, isLoading } = useAuthStore();
+  const { user, login, logout, register, isLoading, isAuthenticated } = useAuthStore();
 
   return {
     user,
     isLoading,
+    isAuthenticated,
     login,
     logout,
     register,
-    isAuthenticated: !!user,
   };
 };

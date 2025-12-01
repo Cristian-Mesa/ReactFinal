@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuthStore } from "@/stores/auth-store";
-import { useFavorites } from "@/lib/favorites-store";
-import { getAPOD } from "@/lib/nasa";
+import { useFavorites } from "@/stores/favorites-store";
+import { getAPODService } from "@/services/nasa.service";
 import { Heart, Loader, Zap, Users, Satellite, Rocket, Calendar, Eye } from "lucide-react";
 import { AppLayout } from "@/components/layout/app-layout";
 import { SpaceBackground } from "@/components/ui/space-background";
@@ -51,7 +51,7 @@ export default function Home() {
   const fetchToday = async () => {
     try {
       setLoading(true);
-      const data = await getAPOD();
+      const data = await getAPODService();
       setApod(data);
     } catch (error) {
       console.error("Error:", error);

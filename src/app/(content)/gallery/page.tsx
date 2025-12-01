@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { AppLayout } from "@/components/layout/app-layout";
-import { useFavorites } from "@/lib/favorites-store";
-import { searchNasaImages, type NasaImageItem } from "@/lib/nasa";
+import { useFavorites } from "@/stores/favorites-store";
+import { searchImagesService } from "@/services/nasa.service";
+import type { NasaImageItem } from "@/types/nasa.types";
 import { Heart, Search, Loader, X } from "lucide-react";
 
 export default function GalleryPage() {
@@ -21,7 +22,8 @@ export default function GalleryPage() {
   const fetchImages = async (query: string) => {
     try {
       setLoading(true);
-      setImages(await searchNasaImages(query));
+      const res = await searchImagesService(query);
+      setImages(res.collection?.items || []);
     } catch (error) {
       console.error("Error:", error);
     } finally {

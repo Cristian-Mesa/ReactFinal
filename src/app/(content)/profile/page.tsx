@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
-import { useFavorites } from "@/lib/favorites-store";
+import { useFavorites } from "@/stores/favorites-store";
 import { AppLayout } from "@/components/layout/app-layout";
 import { User, Mail, Star, LogOut } from "lucide-react";
 

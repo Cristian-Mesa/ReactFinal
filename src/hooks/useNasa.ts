@@ -1,10 +1,6 @@
 import { useState } from 'react';
-import { getAPOD, searchNasaImages } from '@/lib/nasa';
+import { getAPODService, searchImagesService } from '@/services/nasa.service';
 
-/**
- * Custom Hook para llamadas a la API de NASA
- * Maneja loading, errores y data
- */
 export const useNasa = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -14,7 +10,7 @@ export const useNasa = () => {
     try {
       setLoading(true);
       setError(null);
-      const result = await getAPOD(date);
+      const result = await getAPODService(date);
       setData(result);
       return result;
     } catch (err: any) {
@@ -29,7 +25,7 @@ export const useNasa = () => {
     try {
       setLoading(true);
       setError(null);
-      const result = await searchNasaImages(query);
+      const result = await searchImagesService(query);
       setData(result);
       return result;
     } catch (err: any) {
@@ -40,11 +36,5 @@ export const useNasa = () => {
     }
   };
 
-  return {
-    loading,
-    error,
-    data,
-    fetchAPOD,
-    searchImages,
-  };
+  return { loading, error, data, fetchAPOD, searchImages };
 };
