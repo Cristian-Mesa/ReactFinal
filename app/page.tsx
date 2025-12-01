@@ -72,6 +72,9 @@ export default function Home() {
         date: apod.date,
         type: 'apod',
         description: apod.explanation,
+        media_type: apod.media_type,
+        explanation: apod.explanation,
+        copyright: apod.copyright,
       });
     }
   };
