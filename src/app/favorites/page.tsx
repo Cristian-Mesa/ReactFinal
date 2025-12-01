@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/stores/useAuthStore";
-import { useFavoritesStore } from "@/stores/useFavoritesStore";
+import { useAuthStore } from "@/stores/auth-store";
+import { useFavoritesStore } from "@/stores/favorites-store";
 import FavoriteCard from "@/components/FavoriteCard";
 import { Heart } from "lucide-react";
 

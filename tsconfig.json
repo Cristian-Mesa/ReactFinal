@@ -19,28 +19,31 @@
     "baseUrl": ".",
     "paths": {
       "@/*": [
-        "./*"
+        "./src/*"
       ],
       "@/components/*": [
-        "./components/*"
+        "./src/components/*"
       ],
       "@/lib/*": [
-        "./lib/*"
+        "./src/lib/*"
       ],
       "@/hooks/*": [
-        "./hooks/*"
+        "./src/hooks/*"
       ],
       "@/services/*": [
-        "./services/*"
+        "./src/services/*"
       ],
       "@/stores/*": [
-        "./stores/*"
+        "./src/stores/*"
       ],
       "@/types/*": [
-        "./types/*"
+        "./src/types/*"
       ],
       "@/features/*": [
-        "./features/*"
+        "./src/features/*"
+      ],
+      "@/contexts/*": [
+        "./src/contexts/*"
       ]
     },
     "allowJs": true,
