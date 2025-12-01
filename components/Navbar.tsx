@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useAuthStore } from "@/stores/authStore";
+import { useAuthStore } from "@/stores/useAuthStore";
 import { useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export default function Navbar() {
-  const { isAuthenticated, user, logout } = useAuthStore();
+  const { user, logout } = useAuthStore();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -30,7 +30,7 @@ export default function Navbar() {
           <Link href="/" className="text-slate-300 hover:text-white transition">
             Home
           </Link>
-          {isAuthenticated && (
+          {user && (
             <>
               <Link href="/favorites" className="text-slate-300 hover:text-white transition">
                 Favorites
@@ -46,7 +46,7 @@ export default function Navbar() {
               </button>
             </>
           )}
-          {!isAuthenticated && (
+          {!user && (
             <>
               <Link href="/auth/login" className="text-slate-300 hover:text-white transition">
                 Login
@@ -77,7 +77,7 @@ export default function Navbar() {
           >
             Home
           </Link>
-          {isAuthenticated && (
+          {user && (
             <>
               <Link
                 href="/favorites"
@@ -101,7 +101,7 @@ export default function Navbar() {
               </button>
             </>
           )}
-          {!isAuthenticated && (
+          {!user && (
             <>
               <Link
                 href="/auth/login"
