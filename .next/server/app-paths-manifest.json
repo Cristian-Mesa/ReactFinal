@@ -1,3 +1,6 @@
 {
-  "/page": "app/page.js"
+  "/page": "app/page.js",
+  "/(content)/gallery/page": "app/(content)/gallery/page.js",
+  "/(content)/profile/page": "app/(content)/profile/page.js",
+  "/(content)/solar-system/page": "app/(content)/solar-system/page.js"
 }
