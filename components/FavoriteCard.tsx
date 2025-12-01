@@ -1,8 +1,8 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import { useFavoritesStore } from "@/stores/favoritesStore";
-import type { Favorite } from "@/types/nasa";
+import { useFavoritesStore } from "@/lib/favorites-store";
+import type { Favorite } from "@/types/nasa.types";
 
 interface FavoriteCardProps {
   favorite: Favorite;
