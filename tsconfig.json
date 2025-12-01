@@ -41,9 +41,6 @@
       ],
       "@/features/*": [
         "./src/features/*"
-      ],
-      "@/contexts/*": [
-        "./src/contexts/*"
       ]
     },
     "allowJs": true,
