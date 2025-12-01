@@ -2,23 +2,23 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/stores/authStore";
-import { useFavoritesStore } from "@/stores/favoritesStore";
+import { useAuthStore } from "@/stores/useAuthStore";
+import { useFavoritesStore } from "@/stores/useFavoritesStore";
 import FavoriteCard from "@/components/FavoriteCard";
 import { Heart } from "lucide-react";
 
 export default function FavoritesPage() {
   const router = useRouter();
-  const { isAuthenticated } = useAuthStore();
+  const { user } = useAuthStore();
   const { favorites } = useFavoritesStore();
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!user) {
       router.push("/auth/login");
     }
-  }, [isAuthenticated, router]);
+  }, [user, router]);
 
-  if (!isAuthenticated) {
+  if (!user) {
     return null;
   }
 
